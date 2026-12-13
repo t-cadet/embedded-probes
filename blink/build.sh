@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source .env
 
 # Work from the project directory, wherever the script is called from.
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -9,9 +10,8 @@ LDSCRIPT=stm32g071rb.ld
 [ -f "$LDSCRIPT" ] || { echo "missing linker script: $PWD/$LDSCRIPT" >&2; exit 1; }
 
 OUT=build
+rm -f build/*
 mkdir -p "$OUT"
-
-SRC="blink"
 
 CPU=(-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft)
 CFLAGS=("${CPU[@]}" -std=gnu11 -DSTM32G071xx -DUSE_HAL_DRIVER -DDEBUG

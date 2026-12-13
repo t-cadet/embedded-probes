@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source .env
 
 ./run.sh
 echo ""
@@ -22,7 +23,7 @@ until (echo > /dev/tcp/localhost/3333) 2>/dev/null; do
     sleep 0.05
 done
 
-arm-none-eabi-gdb -q build/blink.elf \
+arm-none-eabi-gdb "build/$SRC.elf" \
     -ex "target extended-remote localhost:3333" \
     -ex "monitor reset halt" \
     -ex "load" \
